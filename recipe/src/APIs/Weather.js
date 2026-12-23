@@ -11,13 +11,8 @@ export default function WeatherComponent() {
 		const fetchWeatherData = async (latitude, longitude) => {
 			const options = {
 				method: 'GET',
-				url: 'https://weatherapi-com.p.rapidapi.com/current.json',
-				params: { q: `${latitude},${longitude}` },
-				headers: {
-					'X-RapidAPI-Key':
-						'8ef4a4d156msh28cd50251986f21p1ffe5fjsn5b679b0c6b48',
-					'X-RapidAPI-Host': 'weatherapi-com.p.rapidapi.com',
-				},
+				url: '/.netlify/functions/weather',
+				params: { latitude, longitude },
 			};
 
 			try {
@@ -51,7 +46,7 @@ export default function WeatherComponent() {
 		};
 
 		getLocation();
-	}, [data]);
+	}, []);
 
 	if (isLoading) {
 		return <div>Loading...</div>;

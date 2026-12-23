@@ -35,23 +35,9 @@ export default function IngredientsForm() {
 		event.preventDefault();
 
 		try {
-			const response = await axios.get(
-				'https://spoonacular-recipe-food-nutrition-v1.p.rapidapi.com/recipes/findByIngredients',
-				{
-					params: {
-						ingredients: ingredients,
-						number: '5',
-						ignorePantry: 'true',
-						ranking: '1',
-					},
-					headers: {
-						'X-RapidAPI-Key':
-							'8ef4a4d156msh28cd50251986f21p1ffe5fjsn5b679b0c6b48',
-						'X-RapidAPI-Host':
-							'spoonacular-recipe-food-nutrition-v1.p.rapidapi.com',
-					},
-				}
-			);
+			const response = await axios.get('/.netlify/functions/recipes', {
+				params: { ingredients },
+			});
 
 			setData(response.data);
 			console.log(response.data);
