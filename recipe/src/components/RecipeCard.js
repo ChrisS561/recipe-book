@@ -1,7 +1,6 @@
 import React from 'react';
 
-export default function RecipeCard({ recipe, groups, onOpen }) {
-	const { have, need } = groups;
+export default function RecipeCard({ recipe, used, need, onOpen }) {
 	return (
 		<article className="card">
 			{recipe.image && <img src={`${recipe.image}/medium`} alt="" loading="lazy" width="350" height="350" />}
@@ -11,8 +10,8 @@ export default function RecipeCard({ recipe, groups, onOpen }) {
 						{recipe.title}
 					</button>
 				</h3>
-				{have.length > 0 && (
-					<p className="have">Uses your {have.map((item) => item.name.toLowerCase()).join(', ')}</p>
+				{used.length > 0 && (
+					<p className="have">Uses your {used.join(', ')}</p>
 				)}
 				<p>{need.length ? `${need.length} more to get` : 'You have everything'}</p>
 			</div>

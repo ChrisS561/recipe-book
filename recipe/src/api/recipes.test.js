@@ -1,4 +1,4 @@
-import { compare, findRecipes, isMatch, namesFor, normalize, parseMeal } from './recipes';
+import { compare, findRecipes, isMatch, namesFor, normalize, parseMeal, rank } from './recipes';
 
 test('normalizes plurals and case', () => {
 	expect(normalize('Cherry Tomatoes')).toBe('cherry tomato');
@@ -56,4 +56,10 @@ test('ranks recipes by how many ingredients they use and reports misses', async 
 		ids: ['2', '1'],
 		unknown: ['plutonium'],
 	});
+});
+
+test('ranks a page by ingredients used, then by fewest to buy', () => {
+	const recipe = (id, ...names) => ({ id, ingredients: names.map((name) => ({ name })) });
+	const page = [recipe('a', 'Egg', 'Beef', 'Leek'), recipe('b', 'Eggs', 'Beef'), recipe('c', 'Egg', 'Rice', 'Leek', 'Kale')];
+	expect(rank(page, ['egg', 'rice']).map((r) => r.id)).toEqual(['c', 'b', 'a']);
 });

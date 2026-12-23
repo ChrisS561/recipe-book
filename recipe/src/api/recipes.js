@@ -131,3 +131,13 @@ export function compare(recipe, terms) {
 	});
 	return groups;
 }
+
+/** One page of results: most ingredients used first, then fewest left to buy. */
+export function rank(recipes, terms) {
+	const score = (recipe) => usedTerms(recipe, terms).length * 100 - compare(recipe, terms).need.length;
+	return [...recipes].sort((a, b) => score(b) - score(a));
+}
+
+export function usedTerms(recipe, terms) {
+	return terms.filter((term) => recipe.ingredients.some((item) => isMatch(term, item.name)));
+}

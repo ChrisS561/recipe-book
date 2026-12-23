@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { compare, findRecipes, getRecipe, listIngredients, normalize } from '../api/recipes';
+import { compare, findRecipes, getRecipe, listIngredients, normalize, rank, usedTerms } from '../api/recipes';
 import RecipeCard from '../components/RecipeCard';
 import RecipeDialog from '../components/RecipeDialog';
 import Weather from '../components/Weather';
@@ -48,7 +48,7 @@ export default function Home() {
 		findRecipes(query.split(','))
 			.then(async ({ ids, unknown }) => {
 				const recipes = await Promise.all(ids.slice(0, PAGE_SIZE).map(getRecipe));
-				if (current) setSearch({ status: 'done', ids, unknown, recipes });
+				if (current) setSearch({ status: 'done', ids, unknown, recipes: rank(recipes, query.split(',')) });
 			})
 			.catch((error) => {
 				console.error(error);
@@ -70,7 +70,7 @@ export default function Home() {
 		setSearch({ ...search, more: 'loading' });
 		try {
 			const next = await Promise.all(ids.slice(recipes.length, recipes.length + PAGE_SIZE).map(getRecipe));
-			setSearch((now) => (now.ids === ids ? { ...now, recipes: [...recipes, ...next], more: null } : now));
+			setSearch((now) => (now.ids === ids ? { ...now, recipes: [...recipes, ...rank(next, terms)], more: null } : now));
 		} catch (error) {
 			console.error(error);
 			setSearch((now) => (now.ids === ids ? { ...now, more: 'error' } : now));
@@ -199,7 +199,13 @@ function Results({ search, terms, onOpen, onRetry, onMore }) {
 			{unknown.length > 0 && <p>Nothing found for {unknown.join(', ')}, so these use your other ingredients.</p>}
 			<div className="grid">
 				{recipes.map((recipe) => (
-					<RecipeCard key={recipe.id} recipe={recipe} groups={compare(recipe, terms)} onOpen={() => onOpen(recipe)} />
+					<RecipeCard
+						key={recipe.id}
+						recipe={recipe}
+						used={usedTerms(recipe, terms)}
+						need={compare(recipe, terms).need}
+						onOpen={() => onOpen(recipe)}
+					/>
 				))}
 			</div>
 			{recipes.length < ids.length && (
