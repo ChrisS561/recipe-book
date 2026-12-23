@@ -6,21 +6,21 @@ Welcome to my Recipe Search Web Application, a powerful tool crafted with React.
 In today's fast-paced world, where time is often limited, this application empowers users to embark on culinary adventures without the hassle of planning. Whether you're a seasoned chef or a kitchen novice, this project simplifies the cooking process:
 # Key Features:
 
-*`Ingredient-Based Recipe Search`*: Users can input the ingredients available in their kitchen, and the application intelligently fetches and displays a list of recipes that can be prepared using those ingredients.
+*`Ingredient-Based Recipe Search`*: Enter what you have and get recipes ranked by how many of your ingredients they use, with what you still need, the full method, and a video when there is one. Searches live in the URL, so you can share them.
 
-*`Authentication with Firebase`*: We've implemented Firebase for user authentication, ensuring secure access and personalized experiences.
+*`Optional accounts with Firebase`*: Sign in with email, Google or Facebook. The search works without an account.
 
-*`API Integration`*: The project leverages the Spoonacular Recipe – Food – Nutrition API to dynamically fetch and present a wide range of recipes. Additionally, we've integrated a weather API to provide users with real-time local weather information.
+*`Local weather`*: Shown on request, using your approximate location.
 
 # Technologies Used:
 
-*`React.js`*: The front end of the application is built using React.js, providing a smooth and responsive user interface.
+*`React.js`*: The front end.
 
-*`Firebase`*: Firebase handles authentication, ensuring user data security.
+*`Firebase`*: Authentication.
 
-*`Spoonacular Recipe API`*: This powerful API is used to fetch and display recipes based on user input.
+*`TheMealDB API`*: Recipes. It uses the public key `1`, so there is no secret to configure.
 
-*`Weather API`*: We've incorporated a weather API to keep users informed about their local weather conditions.
+*`Open-Meteo API`*: Weather. It needs no key.
 
 # Why Explore This Project:
 
