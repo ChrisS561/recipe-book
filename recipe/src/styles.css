@@ -270,10 +270,6 @@ input::placeholder {
 	color: var(--ink);
 }
 
-.chips .text-button {
-	margin-left: 6px;
-}
-
 /* Once there are results, the search steps back to make room for them. */
 .compact .hero-inner {
 	display: block;
@@ -338,6 +334,17 @@ input::placeholder {
 
 .content h2 + p {
 	margin-top: 8px;
+}
+
+.results-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+}
+
+.results-head + p {
+	margin-top: 4px;
 }
 
 .group h3 {
@@ -688,7 +695,7 @@ input::placeholder {
 	}
 
 	.group h3 {
-		margin-top: 20px;
+		margin-top: 8px;
 	}
 
 	.card {

@@ -90,11 +90,6 @@ export default function Home() {
 										</button>
 									</li>
 								))}
-								<li>
-									<button type="button" className="text-button" onClick={() => setTerms([])}>
-										Clear
-									</button>
-								</li>
 							</ul>
 						) : (
 							<div className="examples">
@@ -118,6 +113,7 @@ export default function Home() {
 					onOpen={setOpen}
 					onRetry={() => setAttempt(attempt + 1)}
 					onMore={showMore}
+					onClear={() => setTerms([])}
 				/>
 				<Weather />
 			</div>
@@ -132,7 +128,7 @@ function groupTitle(count, total) {
 	return count ? `Uses ${count} of your ${total}` : 'Close matches';
 }
 
-function Results({ search, terms, onOpen, onRetry, onMore }) {
+function Results({ search, terms, onOpen, onRetry, onMore, onClear }) {
 	const { status, ids, unknown, recipes, more } = search;
 	if (status === 'idle' || !terms.length) return null;
 	if (status === 'error') {
@@ -173,9 +169,14 @@ function Results({ search, terms, onOpen, onRetry, onMore }) {
 
 	return (
 		<section>
-			<h2 role="status">
-				{ids.length} {ids.length === 1 ? 'recipe' : 'recipes'}
-			</h2>
+			<div className="results-head">
+				<h2 role="status">
+					{ids.length} {ids.length === 1 ? 'recipe' : 'recipes'}
+				</h2>
+				<button type="button" className="text-button" onClick={onClear}>
+					Start over
+				</button>
+			</div>
 			{unknown.length > 0 && <p>Nothing found for {unknown.join(', ')}, so these use your other ingredients.</p>}
 			{groups.map(({ count, items }) => (
 				<section key={count} className="group">
