@@ -1,8 +1,9 @@
-/* Colours and the thick ink line come from the chef in the logo. */
+/* The dark red is the app's original colour; the thick ink line is the logo's. */
 :root {
-	--marigold: #ffc145;
+	--maroon: #653030;
+	--red: #cf2e2e;
+	--red-dark: #ac2121;
 	--scarf: #b3121d;
-	--scarf-dark: #8c0c15;
 	--ink: #17130f;
 	--muted: #5d554c;
 	--line: #ddd8d1;
@@ -83,20 +84,25 @@ button:disabled {
 	outline-offset: 3px;
 }
 
+.site-header :focus-visible,
+.hero :focus-visible {
+	outline-color: var(--white);
+}
+
 /* Shared controls */
 .button {
 	min-height: 52px;
 	padding: 0 22px;
 	border: 3px solid var(--ink);
 	border-radius: var(--radius);
-	background: var(--scarf);
+	background: var(--red);
 	color: var(--white);
 	font-weight: 650;
 	white-space: nowrap;
 }
 
 .button:hover:not(:disabled) {
-	background: var(--scarf-dark);
+	background: var(--red-dark);
 }
 
 .button:disabled {
@@ -115,7 +121,7 @@ button:disabled {
 .chip {
 	min-height: 44px;
 	padding: 0 14px;
-	border: 2px solid var(--ink);
+	border: 2px solid currentColor;
 	border-radius: 22px;
 	background: transparent;
 	font-weight: 550;
@@ -123,6 +129,7 @@ button:disabled {
 
 .chip:hover {
 	background: var(--white);
+	color: var(--ink);
 }
 
 /* Header and footer */
@@ -132,8 +139,9 @@ button:disabled {
 	justify-content: space-between;
 	gap: 16px;
 	min-height: 64px;
+	color: var(--white);
 	padding: 8px max(20px, calc((100% - 1120px) / 2));
-	background: var(--marigold);
+	background: var(--maroon);
 }
 
 .site-header a {
@@ -178,7 +186,8 @@ button:disabled {
 
 /* Search */
 .hero {
-	background: var(--marigold);
+	background: var(--maroon);
+	color: var(--white);
 	border-bottom: 3px solid var(--ink);
 }
 
@@ -235,6 +244,7 @@ button:disabled {
 	border: 3px solid var(--ink);
 	border-radius: var(--radius);
 	background: var(--white);
+	color: var(--ink);
 }
 
 input::placeholder {
@@ -243,7 +253,8 @@ input::placeholder {
 }
 
 .chips,
-.examples {
+.examples,
+.suggestions {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
@@ -254,7 +265,9 @@ input::placeholder {
 }
 
 .chips .chip {
+	border-color: var(--ink);
 	background: var(--white);
+	color: var(--ink);
 }
 
 .chips .text-button {
@@ -516,7 +529,7 @@ input::placeholder {
 	display: grid;
 	place-items: start center;
 	padding: 32px 20px 64px;
-	background: var(--marigold);
+	background: var(--maroon);
 }
 
 .account-card {

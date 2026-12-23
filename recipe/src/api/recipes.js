@@ -43,6 +43,19 @@ export function namesFor(term, allNames) {
 	return matches.slice(0, MAX_NAMES_PER_TERM);
 }
 
+/** A few ingredient names for what's been typed so far, shortest first. */
+export function suggest(text, allNames, limit = 5) {
+	const typed = text.trim().toLowerCase();
+	if (!typed) return [];
+	const found = new Map();
+	allNames.forEach((name) => {
+		const key = normalize(name);
+		// "Egg" and "Eggs" are one suggestion.
+		if (name.toLowerCase().startsWith(typed) && !found.has(key)) found.set(key, name);
+	});
+	return [...found.values()].sort((a, b) => a.length - b.length || a.localeCompare(b)).slice(0, limit);
+}
+
 const cache = new Map();
 
 function get(path) {

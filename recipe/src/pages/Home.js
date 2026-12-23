@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { compare, findRecipes, getRecipe, listIngredients, normalize, rank, usedTerms } from '../api/recipes';
+import { compare, findRecipes, getRecipe, normalize, rank, usedTerms } from '../api/recipes';
+import IngredientForm from '../components/IngredientForm';
 import RecipeCard from '../components/RecipeCard';
 import RecipeDialog from '../components/RecipeDialog';
 import Weather from '../components/Weather';
@@ -25,18 +26,11 @@ export default function Home() {
 	const query = parse(params.get('i') || '').join(',');
 	const terms = query ? query.split(',') : [];
 
-	const [draft, setDraft] = useState('');
-	const [names, setNames] = useState([]);
 	const [search, setSearch] = useState({ status: 'idle' });
 	const [attempt, setAttempt] = useState(0);
 	const [open, setOpen] = useState(null);
 
 	const setTerms = (next) => setParams(next.length ? { i: next.join(',') } : {});
-
-	// Suggestions are a bonus: the search reports its own errors.
-	useEffect(() => {
-		listIngredients().then(setNames, () => {});
-	}, []);
 
 	useEffect(() => {
 		if (!query) {
@@ -59,12 +53,6 @@ export default function Home() {
 		};
 	}, [query, attempt]);
 
-	const submit = (event) => {
-		event.preventDefault();
-		setTerms(parse([...terms, draft].join(',')));
-		setDraft('');
-	};
-
 	const showMore = async () => {
 		const { ids, recipes } = search;
 		setSearch({ ...search, more: 'loading' });
@@ -84,27 +72,10 @@ export default function Home() {
 					<div className="hero-copy">
 						<h1>What’s in your kitchen?</h1>
 						<p>Add what you have and get recipes that use it.</p>
-						<form className="search" onSubmit={submit}>
-							<label htmlFor="ingredient">Ingredients, separated by commas</label>
-							<div className="search-row">
-								<input
-									id="ingredient"
-									value={draft}
-									onChange={(event) => setDraft(event.target.value)}
-									placeholder={terms.length ? 'Add another' : 'tomatoes, onions, garlic'}
-									list="ingredient-names"
-									autoComplete="off"
-									autoCapitalize="none"
-									enterKeyHint="search"
-								/>
-								<button type="submit" className="button" disabled={!parse(draft).length && !terms.length}>
-									Find recipes
-								</button>
-							</div>
-							<datalist id="ingredient-names">
-								{draft.trim().length > 1 && names.map((name) => <option key={name} value={name} />)}
-							</datalist>
-						</form>
+						<IngredientForm
+							hasTerms={terms.length > 0}
+							onAdd={(text) => setTerms(parse([...terms, text].join(',')))}
+						/>
 						{terms.length > 0 ? (
 							<ul className="chips" aria-label="Your ingredients">
 								{terms.map((term) => (
