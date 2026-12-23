@@ -35,13 +35,13 @@ export default function IngredientForm({ hasTerms, onAdd }) {
 					id="ingredient"
 					value={draft}
 					onChange={(event) => setDraft(event.target.value)}
-					placeholder={hasTerms ? 'Add another' : 'tomatoes, onions, garlic'}
+					placeholder={hasTerms ? 'Add another ingredient' : 'tomatoes, onions, garlic'}
 					autoComplete="off"
 					autoCapitalize="none"
 					enterKeyHint="search"
 				/>
-				<button type="submit" className="button" disabled={!draft.trim() && !hasTerms}>
-					Find recipes
+				<button type="submit" className="button" disabled={!draft.trim()}>
+					{hasTerms ? 'Add' : 'Find recipes'}
 				</button>
 			</div>
 			{suggestions.length > 0 && (

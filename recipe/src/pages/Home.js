@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { compare, findRecipes, getRecipe, normalize, rank, usedTerms } from '../api/recipes';
+import { compare, findRecipes, getRecipe, normalize, rank, toBuy, usedTerms } from '../api/recipes';
 import IngredientForm from '../components/IngredientForm';
 import RecipeCard from '../components/RecipeCard';
 import RecipeDialog from '../components/RecipeDialog';
@@ -67,7 +67,7 @@ export default function Home() {
 
 	return (
 		<main>
-			<section className="hero">
+			<section className={terms.length ? 'hero compact' : 'hero'}>
 				<div className="hero-inner">
 					<div className="hero-copy">
 						<h1>What’s in your kitchen?</h1>
@@ -92,7 +92,7 @@ export default function Home() {
 								))}
 								<li>
 									<button type="button" className="text-button" onClick={() => setTerms([])}>
-										Clear all
+										Clear
 									</button>
 								</li>
 							</ul>
@@ -112,7 +112,6 @@ export default function Home() {
 			</section>
 
 			<div className="content">
-				<Weather />
 				<Results
 					search={search}
 					terms={terms}
@@ -120,11 +119,17 @@ export default function Home() {
 					onRetry={() => setAttempt(attempt + 1)}
 					onMore={showMore}
 				/>
+				<Weather />
 			</div>
 
 			{open && <RecipeDialog recipe={open} groups={compare(open, terms)} onClose={() => setOpen(null)} />}
 		</main>
 	);
+}
+
+function groupTitle(count, total) {
+	if (count === total) return total === 2 ? 'Uses both your ingredients' : `Uses all ${total} of your ingredients`;
+	return count ? `Uses ${count} of your ${total}` : 'Close matches';
 }
 
 function Results({ search, terms, onOpen, onRetry, onMore }) {
@@ -161,24 +166,34 @@ function Results({ search, terms, onOpen, onRetry, onMore }) {
 			</div>
 		);
 	}
+	const matches = recipes.map((recipe) => ({ recipe, used: usedTerms(recipe, terms) }));
+	const groups = [...new Set(matches.map((match) => match.used.length))]
+		.sort((a, b) => b - a)
+		.map((count) => ({ count, items: matches.filter((match) => match.used.length === count) }));
+
 	return (
 		<section>
 			<h2 role="status">
 				{ids.length} {ids.length === 1 ? 'recipe' : 'recipes'}
-				{terms.length > 1 && ', best matches first'}
 			</h2>
 			{unknown.length > 0 && <p>Nothing found for {unknown.join(', ')}, so these use your other ingredients.</p>}
-			<div className="grid">
-				{recipes.map((recipe) => (
-					<RecipeCard
-						key={recipe.id}
-						recipe={recipe}
-						used={usedTerms(recipe, terms)}
-						need={compare(recipe, terms).need}
-						onOpen={() => onOpen(recipe)}
-					/>
-				))}
-			</div>
+			{groups.map(({ count, items }) => (
+				<section key={count} className="group">
+					{terms.length > 1 && <h3>{groupTitle(count, terms.length)}</h3>}
+					<ul className="grid">
+						{items.map(({ recipe, used }) => (
+							<RecipeCard
+								key={recipe.id}
+								recipe={recipe}
+								used={used}
+								showUsed={count > 0 && count < terms.length}
+								need={toBuy(recipe, terms)}
+								onOpen={() => onOpen(recipe)}
+							/>
+						))}
+					</ul>
+				</section>
+			))}
 			{recipes.length < ids.length && (
 				<div className="more">
 					{more === 'error' && <p role="alert">Those didn’t load. Try again.</p>}

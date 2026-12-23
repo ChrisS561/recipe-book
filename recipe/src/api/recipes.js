@@ -147,10 +147,16 @@ export function compare(recipe, terms) {
 
 /** One page of results: most ingredients used first, then fewest left to buy. */
 export function rank(recipes, terms) {
-	const score = (recipe) => usedTerms(recipe, terms).length * 100 - compare(recipe, terms).need.length;
+	const score = (recipe) => usedTerms(recipe, terms).length * 100 - toBuy(recipe, terms).length;
 	return [...recipes].sort((a, b) => score(b) - score(a));
 }
 
 export function usedTerms(recipe, terms) {
 	return terms.filter((term) => recipe.ingredients.some((item) => isMatch(term, item.name)));
+}
+
+/** Names left to buy, once each: recipes often list "butter" twice. */
+export function toBuy(recipe, terms) {
+	const names = new Map(compare(recipe, terms).need.map((item) => [normalize(item.name), item.name.toLowerCase()]));
+	return [...names.values()];
 }

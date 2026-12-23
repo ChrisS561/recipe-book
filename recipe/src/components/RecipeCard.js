@@ -1,20 +1,26 @@
 import React from 'react';
 
-export default function RecipeCard({ recipe, used, need, onOpen }) {
+export default function RecipeCard({ recipe, used, showUsed, need, onOpen }) {
 	return (
-		<article className="card">
+		<li className="card">
 			{recipe.image && <img src={`${recipe.image}/medium`} alt="" loading="lazy" width="350" height="350" />}
 			<div className="card-body">
-				<h3>
+				<h4>
 					<button type="button" onClick={onOpen}>
 						{recipe.title}
 					</button>
-				</h3>
-				{used.length > 0 && (
-					<p className="have">Uses your {used.join(', ')}</p>
-				)}
-				<p>{need.length ? `${need.length} more to get` : 'You have everything'}</p>
+				</h4>
+				{showUsed && <p className="have">Uses your {used.join(', ')}</p>}
+				<p className="need">
+					{need.length ? (
+						<>
+							<strong>Need {need.length}:</strong> {need.join(', ')}
+						</>
+					) : (
+						<strong>You have everything</strong>
+					)}
+				</p>
 			</div>
-		</article>
+		</li>
 	);
 }

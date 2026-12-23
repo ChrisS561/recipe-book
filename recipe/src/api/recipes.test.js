@@ -1,4 +1,4 @@
-import { compare, findRecipes, isMatch, namesFor, normalize, parseMeal, rank, suggest } from './recipes';
+import { compare, findRecipes, isMatch, namesFor, normalize, parseMeal, rank, suggest, toBuy } from './recipes';
 
 test('normalizes plurals and case', () => {
 	expect(normalize('Cherry Tomatoes')).toBe('cherry tomato');
@@ -69,4 +69,9 @@ test('suggests a handful of names without near-duplicates', () => {
 	expect(suggest(' C', names)).toEqual(['Corn', 'Cumin', 'Celery', 'Chives', 'Chicken']);
 	expect(suggest('egg', names)).toEqual(['Eggs']);
 	expect(suggest(' ', names)).toEqual([]);
+});
+
+test('lists a repeated ingredient once', () => {
+	const recipe = { ingredients: ['Butter', 'Egg', 'Butter', 'Salt', 'Leeks'].map((name) => ({ name })) };
+	expect(toBuy(recipe, ['egg'])).toEqual(['butter', 'leeks']);
 });
