@@ -1,0 +1,6 @@
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(self)
+  Content-Security-Policy: default-src 'none'; script-src 'self' https://apis.google.com; style-src 'self'; img-src 'self' data: https://www.themealdb.com; font-src 'self'; connect-src 'self' https://www.themealdb.com https://api.open-meteo.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://recipecookbook-e3649.firebaseapp.com; manifest-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
