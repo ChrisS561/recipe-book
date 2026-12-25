@@ -156,23 +156,6 @@ button:disabled {
 	text-decoration: none;
 }
 
-.account {
-	display: flex;
-	align-items: center;
-	gap: 16px;
-	min-width: 0;
-}
-
-.account .text-button {
-	flex-shrink: 0;
-}
-
-.account-name {
-	overflow: hidden;
-	text-overflow: ellipsis;
-	white-space: nowrap;
-}
-
 .site-footer {
 	display: flex;
 	flex-wrap: wrap;
@@ -593,76 +576,6 @@ input::placeholder {
 	font-weight: 700;
 }
 
-/* Sign in */
-.account-page {
-	display: grid;
-	place-items: start center;
-	padding: 32px 20px 64px;
-	background: var(--maroon);
-}
-
-.account-card {
-	width: 100%;
-	max-width: 440px;
-	padding: 32px;
-	border: 3px solid var(--ink);
-	border-radius: 14px;
-	background: var(--white);
-}
-
-.account-card h1 {
-	margin-bottom: 8px;
-	font-size: 1.75rem;
-}
-
-.account-card form {
-	margin: 24px 0 12px;
-}
-
-.account-card label {
-	display: block;
-	margin-bottom: 4px;
-	font-weight: 600;
-}
-
-.account-card input {
-	width: 100%;
-	min-height: 48px;
-	margin-bottom: 18px;
-	padding: 0 14px;
-	border: 2px solid var(--ink);
-	border-radius: var(--radius);
-	background: var(--white);
-}
-
-.form-error {
-	margin-bottom: 16px;
-	color: var(--scarf);
-	font-weight: 550;
-}
-
-.account-card form .button {
-	width: 100%;
-}
-
-.providers {
-	display: grid;
-	gap: 12px;
-	margin-bottom: 24px;
-}
-
-.providers button {
-	min-height: 48px;
-	border: 2px solid var(--ink);
-	border-radius: var(--radius);
-	background: var(--white);
-	font-weight: 600;
-}
-
-.providers button:hover:not(:disabled) {
-	background: #f4f1ed;
-}
-
 @media (max-width: 860px) {
 	.hero-inner {
 		grid-template-columns: 1fr;
@@ -747,9 +660,5 @@ input::placeholder {
 
 	.recipe-head img {
 		aspect-ratio: 4 / 3;
-	}
-
-	.account-card {
-		padding: 24px 20px;
 	}
 }

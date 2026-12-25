@@ -1,22 +1,18 @@
 # RecipeBook
 
 # Description 
-Welcome to my Recipe Search Web Application, a powerful tool crafted with React.js and Firebase authentication, showcasing my skills in developing interactive and practical web applications. It enables users to effortlessly discover recipes based on the ingredients they have at home, while also providing local weather information for added convenience.
+Welcome to my Recipe Search Web Application, a powerful tool crafted with React.js, showcasing my skills in developing interactive and practical web applications. It enables users to effortlessly discover recipes based on the ingredients they have at home, while also providing local weather information for added convenience.
 
 In today's fast-paced world, where time is often limited, this application empowers users to embark on culinary adventures without the hassle of planning. Whether you're a seasoned chef or a kitchen novice, this project simplifies the cooking process:
 # Key Features:
 
 *`Ingredient-Based Recipe Search`*: Enter what you have and get recipes ranked by how many of your ingredients they use, with what you still need, the full method, and a video when there is one. Searches live in the URL, so you can share them.
 
-*`Optional accounts with Firebase`*: Sign in with email, Google or Facebook. The search works without an account.
-
 *`Local weather`*: Shown on request, using your approximate location.
 
 # Technologies Used:
 
 *`React.js`*: The front end.
-
-*`Firebase`*: Authentication.
 
 *`TheMealDB API`*: Recipes. It uses the public key `1`, so there is no secret to configure.
 
